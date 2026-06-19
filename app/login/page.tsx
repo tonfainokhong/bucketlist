@@ -8,6 +8,7 @@ function LoginForm() {
   const searchParams = useSearchParams();
   const error = searchParams.get("error");
   const message = searchParams.get("message");
+  const next = searchParams.get("next");
   const [isSignUp, setIsSignUp] = useState(false);
   const [loading, setLoading] = useState(false);
 
@@ -48,6 +49,7 @@ function LoginForm() {
         )}
 
         <form action={handleSubmit} className="mt-8 space-y-4">
+          {next && <input type="hidden" name="next" value={next} />}
           <div>
             <label htmlFor="email" className="block text-xs font-medium uppercase tracking-wider text-muted">
               Email

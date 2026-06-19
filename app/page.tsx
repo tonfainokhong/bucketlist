@@ -3,6 +3,7 @@ import { createClient } from "@/lib/supabase/server";
 import { signOut } from "./login/actions";
 import { ListCard } from "./components/list-card";
 import { NewListDialog } from "./components/new-list-dialog";
+import { PageTransition } from "./components/page-transition";
 import type { PresetKey } from "@/lib/colors";
 
 export default async function Home() {
@@ -54,6 +55,7 @@ export default async function Home() {
     });
 
   return (
+    <PageTransition>
     <div className="min-h-screen bg-canvas px-4 pb-16 pt-12 sm:px-8">
       <div className="mx-auto max-w-3xl">
         {/* Header */}
@@ -100,5 +102,6 @@ export default async function Home() {
         )}
       </div>
     </div>
+    </PageTransition>
   );
 }

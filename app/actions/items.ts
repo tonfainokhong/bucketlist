@@ -28,7 +28,7 @@ export async function addItem(formData: FormData) {
 
   await supabase
     .from("items")
-    .insert({ list_id: listId, text, position: nextPosition });
+    .insert({ list_id: listId, text, position: nextPosition, added_by: user.id });
 
   revalidatePath(`/list/${listId}`);
 }

@@ -6,29 +6,39 @@ import { createClient } from "@/lib/supabase/server";
 export async function signIn(formData: FormData) {
   const email = formData.get("email") as string;
   const password = formData.get("password") as string;
+  const next = formData.get("next") as string | null;
 
   const supabase = await createClient();
   const { error } = await supabase.auth.signInWithPassword({ email, password });
 
   if (error) {
-    redirect(`/login?error=${encodeURIComponent(error.message)}`);
+    const params = new URLSearchParams({ error: error.message });
+    if (next) params.set("next", next);
+    redirect(`/login?${params.toString()}`);
   }
 
-  redirect("/");
+  redirect(next && next.startsWith("/") ? next : "/");
 }
 
 export async function signUp(formData: FormData) {
   const email = formData.get("email") as string;
   const password = formData.get("password") as string;
+  const next = formData.get("next") as string | null;
 
   const supabase = await createClient();
   const { error } = await supabase.auth.signUp({ email, password });
 
   if (error) {
-    redirect(`/login?error=${encodeURIComponent(error.message)}`);
+    const params = new URLSearchParams({ error: error.message });
+    if (next) params.set("next", next);
+    redirect(`/login?${params.toString()}`);
   }
 
-  redirect("/login?message=Check your email to confirm your account");
+  const params = new URLSearchParams({
+    message: "Check your email to confirm your account",
+  });
+  if (next) params.set("next", next);
+  redirect(`/login?${params.toString()}`);
 }
 
 export async function signOut() {

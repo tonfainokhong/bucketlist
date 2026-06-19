@@ -2,8 +2,10 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import { motion, useReducedMotion } from "motion/react";
 import { PRESETS, type PresetKey } from "@/lib/colors";
 import { renameList, deleteList } from "@/app/actions/lists";
+import { spring } from "@/lib/motion";
 
 interface ListCardProps {
   id: string;
@@ -53,8 +55,15 @@ export function ListCard({ id, title, colorPreset, occasion, isOwner, memberCoun
     </div>
   );
 
+  const reduced = useReducedMotion();
+
   return (
-    <div className="group relative overflow-hidden rounded-[18px] border-[0.5px] border-card-border bg-card">
+    <motion.div
+      className="group relative overflow-hidden rounded-[18px] border-[0.5px] border-card-border bg-card"
+      whileHover={reduced ? undefined : { scale: 1.02, y: -2 }}
+      whileTap={reduced ? undefined : { scale: 0.97 }}
+      transition={spring}
+    >
       {editing ? (
         <div className={mastheadClass} style={mastheadStyle}>
           <form
@@ -136,6 +145,6 @@ export function ListCard({ id, title, colorPreset, occasion, isOwner, memberCoun
           )}
         </div>
       )}
-    </div>
+    </motion.div>
   );
 }
