@@ -1,0 +1,136 @@
+"use client";
+
+import { useState } from "react";
+import { PRESETS, type PresetKey } from "@/lib/colors";
+import { renameList, deleteList } from "@/app/actions/lists";
+
+interface ListCardProps {
+  id: string;
+  title: string;
+  colorPreset: PresetKey;
+  occasion: string | null;
+  isOwner: boolean;
+  memberCount: number;
+}
+
+export function ListCard({ id, title, colorPreset, occasion, isOwner, memberCount }: ListCardProps) {
+  const [editing, setEditing] = useState(false);
+  const [confirmDelete, setConfirmDelete] = useState(false);
+  const preset = PRESETS[colorPreset] ?? PRESETS.pink;
+
+  return (
+    <div className="group relative overflow-hidden rounded-[18px] border-[0.5px] border-card-border bg-card">
+      {/* Masthead block */}
+      <div
+        className="relative px-[22px] pb-5 pt-5"
+        style={{ backgroundColor: preset.bg }}
+      >
+        {editing ? (
+          <form
+            action={async (fd) => {
+              fd.append("listId", id);
+              await renameList(fd);
+              setEditing(false);
+            }}
+            className="flex items-end gap-2"
+          >
+            <input
+              name="title"
+              defaultValue={title}
+              autoFocus
+              className="w-full bg-transparent font-display text-2xl font-bold lowercase outline-none placeholder:opacity-40 sm:text-3xl"
+              style={{
+                color: preset.text,
+                letterSpacing: "-0.045em",
+                lineHeight: "0.88",
+              }}
+              onKeyDown={(e) => {
+                if (e.key === "Escape") setEditing(false);
+              }}
+            />
+            <button
+              type="submit"
+              className="shrink-0 rounded-full px-3 py-1 text-xs font-semibold"
+              style={{ backgroundColor: preset.text, color: preset.bg }}
+            >
+              save
+            </button>
+          </form>
+        ) : (
+          <h2
+            className="font-display text-2xl font-bold lowercase sm:text-3xl"
+            style={{
+              color: preset.text,
+              letterSpacing: "-0.045em",
+              lineHeight: "0.88",
+            }}
+          >
+            {title}
+          </h2>
+        )}
+
+        {/* Bottom-right pill */}
+        <div className="mt-3 flex items-center justify-between">
+          {occasion ? (
+            <span
+              className="inline-block rounded-full px-3 py-1 font-display text-xs font-semibold lowercase"
+              style={{
+                backgroundColor: preset.text,
+                color: preset.bg,
+                letterSpacing: "-0.01em",
+              }}
+            >
+              {occasion}
+            </span>
+          ) : (
+            <span />
+          )}
+          {memberCount > 1 && (
+            <span
+              className="inline-block rounded-full px-3 py-1 font-display text-xs font-semibold lowercase"
+              style={{
+                backgroundColor: preset.text,
+                color: preset.bg,
+                letterSpacing: "-0.01em",
+              }}
+            >
+              shared · {memberCount}
+            </span>
+          )}
+        </div>
+      </div>
+
+      {/* Owner actions — visible on hover */}
+      {isOwner && !editing && (
+        <div className="flex items-center gap-2 px-[22px] py-3 opacity-0 transition-opacity group-hover:opacity-100">
+          <button
+            onClick={() => setEditing(true)}
+            className="rounded-full bg-surface px-3 py-1 text-xs text-muted transition-colors hover:text-foreground"
+          >
+            rename
+          </button>
+          {confirmDelete ? (
+            <form action={async (fd) => {
+              fd.append("listId", id);
+              await deleteList(fd);
+            }}>
+              <button
+                type="submit"
+                className="rounded-full bg-red-500/15 px-3 py-1 text-xs text-red-400 transition-colors hover:bg-red-500/25"
+              >
+                confirm delete
+              </button>
+            </form>
+          ) : (
+            <button
+              onClick={() => setConfirmDelete(true)}
+              className="rounded-full bg-surface px-3 py-1 text-xs text-muted transition-colors hover:text-red-400"
+            >
+              delete
+            </button>
+          )}
+        </div>
+      )}
+    </div>
+  );
+}
