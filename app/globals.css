@@ -1,0 +1,37 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: "Clash Display";
+  src: url("/fonts/ClashDisplay-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Clash Display";
+  src: url("/fonts/ClashDisplay-Semibold.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@theme inline {
+  --color-canvas: #121013;
+  --color-card: #121013;
+  --color-card-border: #2A2730;
+  --color-surface: #26222B;
+  --color-foreground: #F4EFF1;
+  --color-muted: #6A656E;
+  --color-check-border: #34313A;
+
+  --color-pink: #F2A9C0;
+  --color-mint: #A9D9C4;
+  --color-butter: #F5C97A;
+  --color-lilac: #C9B8F0;
+  --color-coral: #F5A38C;
+  --color-sky: #9EC9E8;
+
+  --font-display: "Clash Display", sans-serif;
+  --font-body: var(--font-geist-sans), system-ui, sans-serif;
+}
