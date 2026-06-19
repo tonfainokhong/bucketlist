@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { PRESETS, type PresetKey } from "@/lib/colors";
 import { renameList, deleteList } from "@/app/actions/lists";
 
@@ -18,14 +19,44 @@ export function ListCard({ id, title, colorPreset, occasion, isOwner, memberCoun
   const [confirmDelete, setConfirmDelete] = useState(false);
   const preset = PRESETS[colorPreset] ?? PRESETS.pink;
 
+  const mastheadStyle = { backgroundColor: preset.bg };
+  const mastheadClass = "relative block px-[22px] pb-5 pt-5";
+
+  const pills = (
+    <div className="mt-3 flex items-center justify-between">
+      {occasion ? (
+        <span
+          className="inline-block rounded-full px-3 py-1 font-display text-xs font-semibold lowercase"
+          style={{
+            backgroundColor: preset.text,
+            color: preset.bg,
+            letterSpacing: "-0.01em",
+          }}
+        >
+          {occasion}
+        </span>
+      ) : (
+        <span />
+      )}
+      {memberCount > 1 && (
+        <span
+          className="inline-block rounded-full px-3 py-1 font-display text-xs font-semibold lowercase"
+          style={{
+            backgroundColor: preset.text,
+            color: preset.bg,
+            letterSpacing: "-0.01em",
+          }}
+        >
+          shared · {memberCount}
+        </span>
+      )}
+    </div>
+  );
+
   return (
     <div className="group relative overflow-hidden rounded-[18px] border-[0.5px] border-card-border bg-card">
-      {/* Masthead block */}
-      <div
-        className="relative px-[22px] pb-5 pt-5"
-        style={{ backgroundColor: preset.bg }}
-      >
-        {editing ? (
+      {editing ? (
+        <div className={mastheadClass} style={mastheadStyle}>
           <form
             action={async (fd) => {
               fd.append("listId", id);
@@ -56,7 +87,10 @@ export function ListCard({ id, title, colorPreset, occasion, isOwner, memberCoun
               save
             </button>
           </form>
-        ) : (
+          {pills}
+        </div>
+      ) : (
+        <Link href={`/list/${id}`} className={mastheadClass} style={mastheadStyle}>
           <h2
             className="font-display text-2xl font-bold lowercase sm:text-3xl"
             style={{
@@ -67,38 +101,9 @@ export function ListCard({ id, title, colorPreset, occasion, isOwner, memberCoun
           >
             {title}
           </h2>
-        )}
-
-        {/* Bottom-right pill */}
-        <div className="mt-3 flex items-center justify-between">
-          {occasion ? (
-            <span
-              className="inline-block rounded-full px-3 py-1 font-display text-xs font-semibold lowercase"
-              style={{
-                backgroundColor: preset.text,
-                color: preset.bg,
-                letterSpacing: "-0.01em",
-              }}
-            >
-              {occasion}
-            </span>
-          ) : (
-            <span />
-          )}
-          {memberCount > 1 && (
-            <span
-              className="inline-block rounded-full px-3 py-1 font-display text-xs font-semibold lowercase"
-              style={{
-                backgroundColor: preset.text,
-                color: preset.bg,
-                letterSpacing: "-0.01em",
-              }}
-            >
-              shared · {memberCount}
-            </span>
-          )}
-        </div>
-      </div>
+          {pills}
+        </Link>
+      )}
 
       {/* Owner actions — visible on hover */}
       {isOwner && !editing && (
